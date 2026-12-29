@@ -566,6 +566,98 @@ body:not([data-page=home]) .marks{display:none!important}
 [data-calendar],.tabs,.day{display:none!important}
 body:has(.view:target:not(#home)) .marks,body:has(.view:target:not(#home)) .organizers,body:has(.view:target) .view:not(:target),body:not(:has(.view:target)) .view:not(#home){display:none!important}
 </style></noscript>
+
+<style>
+/* KUSP 2027 programme and group assignment */
+#program{align-items:flex-start}
+#program .program-layout{width:min(var(--max),100% - 2 * var(--side));padding-block:clamp(36px,5vw,76px);min-width:0}
+.program-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.program-top .heading h2{margin:0}
+.program-top .text-link{margin:0;white-space:nowrap}
+.program-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.program-day{min-width:0;padding:clamp(17px,2vw,24px);border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(43,76,122,.045)}
+.program-day header{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.program-day-label{display:block;margin-bottom:6px;color:var(--blue);font:700 .72rem/1.2 var(--latin);letter-spacing:.13em}
+.program-day h3{font-size:clamp(1.08rem,1.35vw,1.28rem);line-height:1.35;color:var(--ink);letter-spacing:-.035em}
+.program-events{list-style:none;padding:0;margin:0}
+.program-events li{display:grid;grid-template-columns:minmax(82px,auto) minmax(0,1fr);gap:9px;padding:12px 0;border-bottom:1px solid #edf1f7;align-items:start;font-size:clamp(.9rem,1.05vw,1rem);line-height:1.52;color:var(--ink)}
+.program-events li:last-child{border-bottom:0;padding-bottom:3px}
+.program-events time{font-size:.88em;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.program-events .meal strong{font-weight:400;color:inherit}
+.group-section{margin-top:clamp(42px,5.5vw,70px)}
+.group-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:14px}
+.group-section-heading .eyebrow{margin-bottom:7px}
+.group-section-heading h3{font-size:clamp(1.55rem,2.3vw,2rem);color:var(--ink)}
+.group-summary{color:var(--sub);font-size:.98rem;font-weight:650;white-space:nowrap}
+.group-summary span{padding-inline:4px;color:var(--blue)}
+.group-table-hint{display:none;margin:0 0 9px;color:var(--quiet);font-size:.82rem}
+.group-table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:13px;background:#fff;overscroll-behavior-x:contain}
+.group-table{width:100%;min-width:720px;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:center;font-size:.94rem;line-height:1.62}
+.group-table th,.group-table td{padding:12px 10px;border-right:1px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(255,255,255,.9);vertical-align:middle;overflow-wrap:keep-all}
+.group-table thead th{padding:12px 8px;color:#fff;font-size:.91rem;font-weight:750;line-height:1.3}
+.group-table .group-col{width:7%;background:#0b162f}
+.group-table .snu-col{width:21%;background:#154bef}
+.group-table .kaist-col{width:21%;background:#154bef}
+.group-table .unist-col{width:21%;background:#154bef}
+.group-table .postech-col{width:21%;background:#154bef}
+.group-table .count-col{width:9%;background:#0b162f}
+.group-table tbody th{background:#eaf0fb;color:#243b66;font-weight:650}
+.group-table .snu-cell{background:#f4f8ff}
+.group-table .kaist-cell{background:#f4f8ff}
+.group-table .unist-cell{background:#f4f8ff}
+.group-table .postech-cell{background:#f4f8ff}
+.group-table tbody tr:nth-child(even) .snu-cell,.group-table tbody tr:nth-child(even) .kaist-cell,.group-table tbody tr:nth-child(even) .unist-cell,.group-table tbody tr:nth-child(even) .postech-cell{background:#edf3ff}
+.group-table .count-cell{background:#edf3ff;color:#34455c;white-space:nowrap;font-variant-numeric:tabular-nums}
+.group-table tbody td,.group-table tbody td *{font-family:inherit!important;font-size:inherit!important;font-weight:400!important;font-style:normal!important;text-decoration:none!important;letter-spacing:normal!important}
+.group-table tfoot th,.group-table tfoot td{background:#0b162f;color:#fff;font-weight:750;border-bottom:0}
+.group-table tfoot td[colspan]{text-align:right;padding-right:22px}
+@media(max-width:960px){
+  .program-days{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .program-day:last-child{grid-column:1/-1}
+}
+@media(max-width:720px){
+  #program .program-layout{padding-block:30px 46px}
+  .program-top{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:19px}
+  .program-days{grid-template-columns:1fr;gap:12px}
+  .program-day:last-child{grid-column:auto}
+  .program-day{padding:17px 18px}
+  .program-day h3{font-size:1.14rem}
+  .program-events li{grid-template-columns:91px minmax(0,1fr);font-size:.94rem;padding:10px 0}
+  .group-section{margin-top:36px}
+  .group-section-heading{align-items:flex-start;flex-direction:column;gap:7px}
+  .group-table-hint{display:block}
+  .group-table{min-width:700px;font-size:.9rem}
+  .group-table th,.group-table td{padding:10px 8px}
+}
+
+/* Group cards intentionally reuse the programme-day card visual system. */
+.group-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.group-card{padding:clamp(17px,2vw,24px)}
+.group-card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:13px!important;margin-bottom:3px!important}
+.group-card-header>div{min-width:0}
+.group-card-header h3{font-size:1.16rem;line-height:1.3}
+.group-card-count{flex:none;padding:5px 10px;border-radius:999px;background:#edf3ff;color:var(--blue);font-size:.84rem;font-weight:650;font-variant-numeric:tabular-nums}
+.group-members{list-style:none;margin:0;padding:0}
+.group-member-row{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:start;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f7}
+.group-member-row:last-child{border-bottom:0;padding-bottom:2px}
+.group-school{display:inline-flex;justify-content:center;align-items:center;min-height:25px;padding:3px 6px;border-radius:7px;background:#f0f5ff;color:var(--blue);font:700 .72rem/1.2 var(--latin);letter-spacing:.035em;white-space:nowrap}
+.group-names{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;min-width:0;color:var(--ink);font-size:.93rem;line-height:1.45;font-weight:400;font-style:normal}
+.group-names span{white-space:nowrap;font-family:inherit;font-size:.93rem;font-weight:400;font-style:normal;line-height:1.45}
+@media(max-width:720px){
+ .group-grid{grid-template-columns:1fr;gap:12px}
+ .group-card{padding:17px 18px}
+ .group-member-row{grid-template-columns:68px minmax(0,1fr);gap:9px;padding:9px 0}
+ .group-names,.group-names span{font-size:.92rem;line-height:1.42}
+}
+@media(max-width:420px){
+ .group-member-row{grid-template-columns:58px minmax(0,1fr);gap:7px}
+ .group-school{font-size:.66rem;padding-inline:4px}
+ .group-names,.group-names span{font-size:.84rem;line-height:1.35}
+ .group-names{gap:2px 6px}
+}
+
+</style>
+
 </head>
 <body id="top">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -629,20 +721,129 @@ body:has(.view:target:not(#home)) .marks,body:has(.view:target:not(#home)) .orga
 </div>
 </section>
 <section class="view" id="program" aria-labelledby="program-title">
-<div class="shell inner split">
-<div class="heading">
-<p class="eyebrow" lang="en">PROGRAM</p>
-<h2 id="program-title">프로그램</h2>
+<div class="shell inner program-layout">
+  <div class="program-top">
+    <div class="heading">
+      <p class="eyebrow" lang="en">PROGRAM</p>
+      <h2 id="program-title">프로그램</h2>
+    </div>
+    <a class="text-link" href="#talks"><svg class="i" aria-hidden="true"><use href="#file"/></svg>발표 및 초록 보기</a>
+  </div>
 
-<a class="text-link" href="#talks"><svg class="i" aria-hidden="true"><use href="#file"/></svg>발표 및 초록 보기</a>
+  <div class="program-days" aria-label="날짜별 행사 일정">
+    <article class="program-day">
+      <header><span class="program-day-label">DAY 01</span><h3><time datetime="2027-01-29">1월 29일 금요일</time></h3></header>
+      <ol class="program-events">
+        <li><time>15:00</time><span>명찰 배부 및 기숙사 입사</span></li>
+        <li><time>15:00–17:00</time><span>개회식 및 레크리에이션(조별)</span></li>
+        <li class="meal"><time>18:00–20:00</time><span>저녁만찬</span></li>
+        <li><time>20:00–21:50</time><span>세미나 A</span></li>
+        <li class="meal"><time>22:00–</time><span>회식</span></li>
+      </ol>
+    </article>
+
+    <article class="program-day">
+      <header><span class="program-day-label">DAY 02</span><h3><time datetime="2027-01-30">1월 30일 토요일</time></h3></header>
+      <ol class="program-events">
+        <li><time>13:30</time><span>점심식사 이후 집합</span></li>
+        <li><time>13:30–17:30</time><span>세미나 B</span></li>
+        <li class="meal"><time>17:30–20:00</time><span>저녁식사(배달) 및 자유시간</span></li>
+        <li><time>20:00–21:00</time><span>레크리에이션(단체)</span></li>
+        <li class="meal"><time>21:30–</time><span>본 회식</span></li>
+      </ol>
+    </article>
+
+    <article class="program-day">
+      <header><span class="program-day-label">DAY 03</span><h3><time datetime="2027-01-31">1월 31일 일요일</time></h3></header>
+      <ol class="program-events">
+        <li><time>13:00</time><span>기숙사 퇴사</span></li>
+        <li><time>13:00–14:30</time><span>폐회식</span></li>
+      </ol>
+    </article>
+  </div>
+
+  <section class="group-section" aria-labelledby="group-title">
+    <div class="group-section-heading">
+      <div><p class="eyebrow" lang="en">GROUP ASSIGNMENT</p><h3 id="group-title">조별 편성</h3></div>
+      <p class="group-summary">8개 조 <span>·</span> 총 66명</p>
+    </div>
+    <div class="group-grid" aria-label="조별 참가자 편성">
+      <article class="program-day group-card">
+        <header class="group-card-header"><div><span class="program-day-label">GROUP 01</span><h3>1조</h3></div><span class="group-card-count">8명</span></header>
+        <ul class="group-members">
+          <li class="group-member-row"><span class="group-school">SNU</span><div class="group-names"><span>김민채</span><span>남기민</span><span>이원준</span></div></li>
+          <li class="group-member-row"><span class="group-school">KAIST</span><div class="group-names"><span>염도현</span><span>김래현</span><span>최민준</span></div></li>
+          <li class="group-member-row"><span class="group-school">UNIST</span><div class="group-names"><span>이수연</span></div></li>
+          <li class="group-member-row"><span class="group-school">POSTECH</span><div class="group-names"><span>고건무</span></div></li>
+        </ul>
+      </article>
+      <article class="program-day group-card">
+        <header class="group-card-header"><div><span class="program-day-label">GROUP 02</span><h3>2조</h3></div><span class="group-card-count">8명</span></header>
+        <ul class="group-members">
+          <li class="group-member-row"><span class="group-school">SNU</span><div class="group-names"><span>박상현</span><span>김재희</span><span>임규현</span></div></li>
+          <li class="group-member-row"><span class="group-school">KAIST</span><div class="group-names"><span>김민채</span><span>이동학</span></div></li>
+          <li class="group-member-row"><span class="group-school">UNIST</span><div class="group-names"><span>전건희</span><span>정일영</span></div></li>
+          <li class="group-member-row"><span class="group-school">POSTECH</span><div class="group-names"><span>김정우</span></div></li>
+        </ul>
+      </article>
+      <article class="program-day group-card">
+        <header class="group-card-header"><div><span class="program-day-label">GROUP 03</span><h3>3조</h3></div><span class="group-card-count">9명</span></header>
+        <ul class="group-members">
+          <li class="group-member-row"><span class="group-school">SNU</span><div class="group-names"><span>신유빈</span><span>박상률</span><span>윤승현</span><span>이세란</span></div></li>
+          <li class="group-member-row"><span class="group-school">KAIST</span><div class="group-names"><span>원대한</span><span>박수빈</span></div></li>
+          <li class="group-member-row"><span class="group-school">UNIST</span><div class="group-names"><span>강동휘</span><span>유지민</span></div></li>
+          <li class="group-member-row"><span class="group-school">POSTECH</span><div class="group-names"><span>백광운</span></div></li>
+        </ul>
+      </article>
+      <article class="program-day group-card">
+        <header class="group-card-header"><div><span class="program-day-label">GROUP 04</span><h3>4조</h3></div><span class="group-card-count">8명</span></header>
+        <ul class="group-members">
+          <li class="group-member-row"><span class="group-school">SNU</span><div class="group-names"><span>김도윤</span><span>나경수</span><span>이상학</span></div></li>
+          <li class="group-member-row"><span class="group-school">KAIST</span><div class="group-names"><span>박준호</span><span>여영우</span></div></li>
+          <li class="group-member-row"><span class="group-school">UNIST</span><div class="group-names"><span>오현민</span><span>정우현</span></div></li>
+          <li class="group-member-row"><span class="group-school">POSTECH</span><div class="group-names"><span>이시원</span></div></li>
+        </ul>
+      </article>
+      <article class="program-day group-card">
+        <header class="group-card-header"><div><span class="program-day-label">GROUP 05</span><h3>5조</h3></div><span class="group-card-count">9명</span></header>
+        <ul class="group-members">
+          <li class="group-member-row"><span class="group-school">SNU</span><div class="group-names"><span>김지연</span><span>우수한</span><span>김동현</span></div></li>
+          <li class="group-member-row"><span class="group-school">KAIST</span><div class="group-names"><span>권순용</span><span>문강연</span><span>최우진</span></div></li>
+          <li class="group-member-row"><span class="group-school">UNIST</span><div class="group-names"><span>림판차라</span><span>반가운</span></div></li>
+          <li class="group-member-row"><span class="group-school">POSTECH</span><div class="group-names"><span>김재욱</span></div></li>
+        </ul>
+      </article>
+      <article class="program-day group-card">
+        <header class="group-card-header"><div><span class="program-day-label">GROUP 06</span><h3>6조</h3></div><span class="group-card-count">8명</span></header>
+        <ul class="group-members">
+          <li class="group-member-row"><span class="group-school">SNU</span><div class="group-names"><span>배강민</span><span>손민성</span><span>유준서</span></div></li>
+          <li class="group-member-row"><span class="group-school">KAIST</span><div class="group-names"><span>박찬우</span><span>조용빈</span></div></li>
+          <li class="group-member-row"><span class="group-school">UNIST</span><div class="group-names"><span>김남우</span><span>최명현</span></div></li>
+          <li class="group-member-row"><span class="group-school">POSTECH</span><div class="group-names"><span>김태완</span></div></li>
+        </ul>
+      </article>
+      <article class="program-day group-card">
+        <header class="group-card-header"><div><span class="program-day-label">GROUP 07</span><h3>7조</h3></div><span class="group-card-count">8명</span></header>
+        <ul class="group-members">
+          <li class="group-member-row"><span class="group-school">SNU</span><div class="group-names"><span>유주상</span><span>서지훈</span><span>주영진</span></div></li>
+          <li class="group-member-row"><span class="group-school">KAIST</span><div class="group-names"><span>서경일</span><span>조준우</span></div></li>
+          <li class="group-member-row"><span class="group-school">UNIST</span><div class="group-names"><span>박지민</span><span>오기택</span></div></li>
+          <li class="group-member-row"><span class="group-school">POSTECH</span><div class="group-names"><span>박재영</span></div></li>
+        </ul>
+      </article>
+      <article class="program-day group-card">
+        <header class="group-card-header"><div><span class="program-day-label">GROUP 08</span><h3>8조</h3></div><span class="group-card-count">8명</span></header>
+        <ul class="group-members">
+          <li class="group-member-row"><span class="group-school">SNU</span><div class="group-names"><span>김건호</span><span>서성욱</span><span>양시형</span></div></li>
+          <li class="group-member-row"><span class="group-school">KAIST</span><div class="group-names"><span>이동령</span><span>정시환</span></div></li>
+          <li class="group-member-row"><span class="group-school">UNIST</span><div class="group-names"><span>박찬진</span><span>하승민</span></div></li>
+          <li class="group-member-row"><span class="group-school">POSTECH</span><div class="group-names"><span>오장우</span></div></li>
+        </ul>
+      </article>
+    </div>
+  </section>
 </div>
-<div class="agenda">
-<!-- 날짜마다 아래 안내 문구를 실제 시간표로 교체할 수 있습니다.
-<dl class="details"><div><dt>시작–종료</dt><dd>프로그램명 · 장소</dd></div></dl> -->
-<article><h3><time datetime="2027-01-29">1월 29일 (금)</time></h3><p>세부 일정은 추후 공지됩니다.</p></article>
-<article><h3><time datetime="2027-01-30">1월 30일 (토)</time></h3><p>세부 일정은 추후 공지됩니다.</p></article>
-<article><h3><time datetime="2027-01-31">1월 31일 (일)</time></h3><p>세부 일정은 추후 공지됩니다.</p></article>
-</div></div></section>
+</section>
 <section class="view" id="talks" aria-labelledby="talk-title">
 <div class="shell inner split">
 <div class="heading"><p class="eyebrow" lang="en">TALKS &amp; ABSTRACTS</p>
@@ -676,7 +877,7 @@ body:has(.view:target:not(#home)) .marks,body:has(.view:target:not(#home)) .orga
     <h2 id="safety-title">안전 안내</h2>
   </div>
   <div class="safety-alert">
-    <div><strong>위급한 상황에서는 즉시 119에 신고해 주세요.</strong><p>이후 준비위원회 또는 각 동아리 회장에게 알려 주세요.</p></div>
+    <div><strong>위급한 상황에서는 즉시 119에 신고해 주세요.</strong><p>이후 조직위원장에게 알려 주세요.</p></div>
     <a class="safety-emergency" href="tel:119" aria-label="119 긴급 신고 전화">119 전화</a>
   </div>
   <h3 class="safety-subheading">교내 의료시설</h3>
@@ -730,23 +931,14 @@ body:has(.view:target:not(#home)) .marks,body:has(.view:target:not(#home)) .orga
     </div>
   </article>
   <h3 class="safety-subheading safety-contacts-heading">긴급연락처</h3>
-  <ul class="safety-contacts" aria-label="각 대학 수학동아리 회장 연락처">
+  <ul class="safety-contacts" aria-label="조직위원장 연락처">
     <li>
-  <div><h4>KAIST</h4><p>수학문제연구회 회장 <strong>조준우</strong></p></div>
-  <a class="safety-phone" href="tel:01029714790" aria-label="KAIST 조준우 010-2971-4790 전화">010-2971-4790</a>
-</li>
-<li>
-  <div><h4>UNIST</h4><p>EOE 회장 <strong>반가운</strong></p></div>
-  <a class="safety-phone" href="tel:01046876330" aria-label="UNIST 반가운 010-4687-6330 전화">010-4687-6330</a>
-</li>
-<li>
-  <div><h4>SNU</h4><p>수학문제연구회 회장 <strong>서성욱</strong></p></div>
-  <a class="safety-phone" href="tel:01028654851" aria-label="SNU 서성욱 010-2865-4851 전화">010-2865-4851</a>
-</li>
-<li>
-  <div><h4>POSTECH</h4><p>MARCUS 회장 <strong>백광운</strong></p></div>
-  <a class="safety-phone" href="tel:01041617323" aria-label="POSTECH 백광운 010-4161-7323 전화">010-4161-7323</a>
-</li>
+      <div>
+        <h4>조직위원장</h4>
+        <p>서울대학교 수학문제연구회 회장 <strong>서성욱</strong></p>
+      </div>
+      <a class="safety-phone" href="tel:01028654851" aria-label="조직위원장 서성욱 010-2865-4851 전화">010-2865-4851</a>
+    </li>
   </ul>
 </div>
 </section>
